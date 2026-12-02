@@ -114,7 +114,7 @@ section{padding:clamp(70px,10vw,150px) 0}
 .screen.live .hit{opacity:0;pointer-events:none}
 #quit{display:none;position:absolute;right:14px;bottom:14px;z-index:3;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(7,7,10,.7);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(8px)}
 .screen.live #quit{display:block}
-body.playing{overflow:hidden}body.playing #grain,body.playing #cur{display:none}
+body.playing{overflow:hidden}body.playing .top{display:none}body.playing #grain,body.playing #cur{display:none}
 @media (max-width:860px){.slot{aspect-ratio:4/5}}
 /* à propos */
 .about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
@@ -405,9 +405,9 @@ function mountGame(){const sc=el('screen');if(!sc)return;if(gameIO)gameIO.discon
     if(on&&!f){f=document.createElement('iframe');f.src=LABS[0].url+'?embed';f.title='La rue, la nuit';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.addEventListener('load',()=>setTimeout(()=>f.classList.add('ok'),1800));sc.insertBefore(f,sc.querySelector('.hit'));}
     else if(f&&!sc.classList.contains('live'))say(on?'rue:resume':'rue:pause');},{rootMargin:'300px 0px'});gameIO.observe(el('slot'));}
 function play(){const sc=el('screen'),sl=el('slot');if(!sc||sc.classList.contains('live'))return;const r=sl.getBoundingClientRect();
-  Object.assign(sc.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});sc.classList.add('mv');sc.getBoundingClientRect();
-  Object.assign(sc.style,{left:'0px',top:'0px',width:'100vw',height:'100vh',borderRadius:'0px'});sc.classList.add('live');document.body.classList.add('playing');
-  say('rue:resume');say('rue:play');const f=gf();if(f){f.removeAttribute('aria-hidden');f.tabIndex=0;setTimeout(()=>f.focus(),RM?0:820);}}
+  Object.assign(sc.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});sc.classList.add('mv');sc.getBoundingClientRect();say('rue:resume');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{Object.assign(sc.style,{left:'0px',top:'0px',width:'100vw',height:'100vh',borderRadius:'0px'});sc.classList.add('live');document.body.classList.add('playing');}));
+  setTimeout(()=>{say('rue:play');const f=gf();if(f){f.removeAttribute('aria-hidden');f.tabIndex=0;f.focus();}},RM?0:900);}
 function stop(){const sc=el('screen'),sl=el('slot');if(!sc||!sc.classList.contains('live'))return;say('rue:idle');const r=sl.getBoundingClientRect();sc.classList.remove('live');
   Object.assign(sc.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:''});document.body.classList.remove('playing');
   const f=gf();if(f){f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.blur();}setTimeout(()=>{sc.classList.remove('mv');sc.removeAttribute('style');},RM?0:820);}
