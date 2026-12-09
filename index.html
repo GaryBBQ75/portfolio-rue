@@ -19,7 +19,7 @@
 <link rel="preload" as="fetch" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
 <link rel="prefetch" href="./rue/index.html?embed">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Tilt+Neon&family=Yellowtail&family=VT323&family=Orbitron:wght@700&display=swap">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 /* Un seul monde, sombre : scène WebGL fixe derrière le texte. Tête chromée en ouverture,
    projets posés sur un plan 3D que le défilement fait glisser, reflets au sol, grain. */
@@ -448,6 +448,19 @@ const head=new THREE.Mesh(new THREE.PlaneGeometry(1,1.174,220,258),new THREE.Sha
  col+=pow(max(dot(n,normalize(vec3(.35,.55,.75))),0.),40.)*.55;col+=pow(1.-max(n.z,0.),2.5)*vec3(.5,.6,.8)*.25;
  gl_FragColor=vec4(col,smoothstep(.05,.2,d)*a);}`}));
 scene.add(head);
+/* buste 3D : vrai maillage (GLB), remplace le relief plat dès qu'il est chargé */
+let bust=null;const bustU={map:{value:null},a:{value:0},time:{value:0},h:{value:0}};
+import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>new GLTFLoader().load('tete.glb',g=>{const o=g.scene,bx=new THREE.Box3().setFromObject(o),sz=bx.getSize(new THREE.Vector3()),ce=bx.getCenter(new THREE.Vector3());o.position.sub(ce);
+  const mat=new THREE.ShaderMaterial({uniforms:bustU,transparent:true,
+   vertexShader:`varying vec2 vUv;varying vec3 vN,vV;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+   fragmentShader:`uniform sampler2D map;uniform float a,time,h;varying vec2 vUv;varying vec3 vN,vV;
+   void main(){vec3 c=texture2D(map,vUv).rgb;vec3 n=normalize(vN);float key=max(dot(n,normalize(vec3(.5,.6,.8))),0.);float rim=pow(1.-max(dot(n,vV),0.),4.);
+    float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.9);c*=.62+.5*key;c+=rim*vec3(1.,.32,.12)*(.3+.5*h);
+    gl_FragColor=vec4(c,a);
+    #include <colorspace_fragment>
+   }`});
+  o.traverse(m=>{if(m.isMesh){if(m.material.map&&!bustU.map.value)bustU.map.value=m.material.map;m.material=mat;m.renderOrder=5;}});
+  bust=new THREE.Group();bust.add(o);bust.scale.setScalar(1.2/sz.y);bust.visible=false;scene.add(bust);}));
 
 /* le plan : toutes les cartes posées sur un sol incliné qui file vers l'horizon.
    Le défilement fait avancer le plan, la souris le fait pencher, chaque carte se dévoile en arrivant. */
@@ -505,7 +518,7 @@ function caption(i){const p=ALL[i];const cap=el('cap');if(!p||!cap)return;cap.cl
 function frame(now){requestAnimationFrame(frame);const t=now/1000;headU.time.value=t;
   const st=el('stage'),pl=el('plan');const sy=scrollY;
   headA+=((onHome&&headU.t.value&&headU.dp.value?1:0)-headA)*.06;headU.a.value=headA*Math.max(0,1-sy/(VH*.9));hov+=(hovT-hov)*.08;headU.h.value=hov;
-  const narrow=VW<760;head.position.set(narrow?0:WW*.2,(narrow?WH*.14:.05)+sy/VH*WH*.7,0);head.rotation.y=(mx-.5)*.75;head.rotation.x=(my-.5)*.4;headU.rot.value.set((mx-.5)*1.1,-(my-.5)*.8);head.visible=headU.a.value>.01;
+  const narrow=VW<760;head.position.set(narrow?0:WW*.2,(narrow?WH*.14:.05)+sy/VH*WH*.7,0);head.rotation.y=(mx-.5)*.75;head.rotation.x=(my-.5)*.4;headU.rot.value.set((mx-.5)*1.1,-(my-.5)*.8);head.visible=headU.a.value>.01;if(bust){bust.position.copy(head.position);bust.position.y+=VW<760?0:.1;bust.rotation.y=(mx-.5)*1.25+Math.sin(t*.5)*.08;bust.rotation.x=(my-.5)*.4;bustU.a.value=headU.a.value;bustU.h.value=hov;bust.visible=head.visible;head.visible=false;}
   if(onHome&&st&&pl){const r=pl.getBoundingClientRect(),tot=r.height-VH;pT=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;pS+=(pT-pS)*(RM?1:.2);const v=THREE.MathUtils.clamp((pT-pS)*22,-1,1);
     const sr=st.getBoundingClientRect(),vis=sr.top<VH*.75&&sr.bottom>VH*.2;stageA+=((vis?1:0)-stageA)*.08;
     const cy=-((sr.top+sr.height*.5)/VH-.5)*WH;panX+=(-(mx-.5)*GX*(narrow?.25:.7)-panX)*.05;tiltY+=((mx-.5)*-.16-tiltY)*.05;
