@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gary Le Grill, Design et Code</title>
-<meta name="description" content="Gary Le Grill, directeur artistique, motion designer et développeur à Paris. Projets clients, applications et expériences 3D.">
+<meta name="description" content="Gary Le Grill, développeur et directeur artistique à Paris. Applications, projets clients et expériences 3D.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gary Le Grill, Design et Code">
-<meta property="og:description" content="Directeur artistique qui code. Campagnes, films, interfaces, apps et une rue de Paris en 3D à parcourir.">
+<meta property="og:description" content="Entre la direction artistique et le code. Interfaces, apps, films et une rue de Paris en 3D à parcourir.">
 <meta property="og:image" content="rue.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -152,6 +152,7 @@ body.playing{overflow:hidden}body.playing .top{display:none}body.playing #grain,
 .about .big s{text-decoration-color:var(--accent);text-decoration-thickness:.08em;color:var(--mute)}
 .about .bio{grid-column:1/8;display:grid;gap:16px;margin-top:34px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--chrome)}
 .about .nums{grid-column:9/-1;list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;align-content:start}.about .nums b{display:block;font:800 clamp(38px,4.6vw,72px)/.9 var(--display);letter-spacing:-.05em}.about .nums li:first-child b{color:var(--accent)}.about .nums span{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.about .stack{grid-column:1/-1;margin-top:64px}.stack dl{margin:16px 0 0;display:grid;gap:0}.stack dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.stack dt{font:800 clamp(18px,1.8vw,26px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.03em}.stack dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}.stack dd span{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:1px solid #2e2f39;border-radius:999px;color:var(--chrome);transition:border-color .25s,color .25s,background .25s}.stack dd span:hover{border-color:var(--accent);color:#fff;background:rgba(255,74,28,.12)}@media (max-width:760px){.stack dl>div{grid-template-columns:1fr}}
 .about .how{grid-column:1/-1;margin-top:64px}.about .how ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:h}.about .how li{border-top:1px solid var(--line);padding-top:16px;counter-increment:h}.about .how li::before{content:'0' counter(h);font:400 11px var(--mono);color:var(--accent);letter-spacing:.08em}.about .how b{display:block;font:800 clamp(24px,2.6vw,38px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin:8px 0 10px}.about .how span{color:var(--mute);line-height:1.55;font-size:15.5px}
 .about .wall{grid-column:1/-1;margin-top:64px}.about .names{margin-top:14px;font:700 clamp(18px,2.1vw,30px)/1.35 var(--display);letter-spacing:-.02em;color:var(--mute)}.about .names span{white-space:nowrap}.about .names span:not(:last-child)::after{content:' /';color:#3a3b45}.about .names span:nth-child(-n+15){color:var(--ink)}
 .about .col{grid-column:span 3;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
@@ -214,7 +215,7 @@ footer .fl a:hover{color:var(--ink)}
 @media (hover:none){#cur{display:none}}
 @media (max-width:860px){
   nav a.h{display:none}.cap,.portal{grid-template-columns:1fr}.about .col{grid-column:span 6}.about .bio,.about .nums{grid-column:1/-1}.about .how ol{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero h1{font-size:clamp(64px,21vw,160px)}.gal,.shots{grid-template-columns:1fr}.shots{padding:18px 18px 0}.shots .phone{aspect-ratio:9/7}.wrap{padding:0 18px}
+  .hero h1{font-size:clamp(44px,15.5vw,160px)}.gal,.shots{grid-template-columns:1fr}.shots{padding:18px 18px 0}.shots .phone{aspect-ratio:9/7}.wrap{padding:0 18px}
   .door .glass{transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -314,7 +315,7 @@ function home(){const lab=LABS[0];
   return `<div class="wrap hero">
     <h1 aria-label="Design et Code"><span class="l"><span>Design</span></span><span class="l"><span><i>&amp;</i> <em>Code</em></span></span></h1>
     <div class="hrow">
-      <p class="lede">Gary Le Grill. <span class="rot" id="rot">Directeur artistique qui code.</span><small>Campagnes, films, interfaces, apps et mondes en 3D, à Paris.</small></p>
+      <p class="lede">Gary Le Grill. <span class="rot" id="rot">Entre la direction artistique et le code.</span><small>Interfaces, apps, films et mondes en 3D, à Paris.</small></p>
       <nav class="dock" aria-label="Mes apps"><p class="mono">Mes apps <span>${APPS.length}</span></p><div class="icons">${APPS.map(a=>`<a class="app" href="#/apps/${a.slug}" style="--c0:${a.pal[0]};--c1:${a.pal[1]}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[a.slug]||`<text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" stroke="none">${esc(a.title.slice(0,2))}</text>`}</svg><i class="st ${a.status[0]}" title="${esc(a.status[1])}"></i></span><b>${esc(a.short||a.title)}</b></a>`).join('')}<span class="app soon" aria-hidden="true"><span class="ic">+</span><b>À venir</b></span></div></nav>
     </div>
   </div>
@@ -339,12 +340,19 @@ function home(){const lab=LABS[0];
   <section id="apropos"><div class="wrap about">
     <p class="mono" style="grid-column:1/-1">À propos</p>
     <p class="big">Dix ans de direction artistique. Puis j'ai appris à coder pour ne plus entendre <s>« c'est pas faisable »</s>.</p>
-    <div class="bio"><p>Je suis directeur artistique, à Paris. J'ai passé plus de dix ans en indépendant à concevoir des campagnes, des identités, des films et des interfaces pour des marques, en direct ou avec des agences.</p><p>Aujourd'hui je dessine et je construis. Une idée de jeu concours, un film généré par IA, une app sur le Play Store ou une rue de Paris en 3D : je vais du premier croquis à la mise en ligne, sans changer de mains.</p></div>
-    <ul class="nums"><li><b>90+</b><span>marques accompagnées</span></li><li><b>10+</b><span>ans de direction artistique</span></li><li><b>${PROJECTS.length}</b><span>projets à voir ici</span></li><li><b>${APPS.length}</b><span>apps conçues et codées</span></li></ul>
+    <div class="bio"><p>Je travaille entre la direction artistique et le code, à Paris. Plus de dix ans à concevoir des campagnes, des identités, des films et des interfaces pour des marques, et de plus en plus de temps à les construire moi-même.</p><p>Aujourd'hui je développe : des apps, des outils, des expériences 3D. Avec l'œil d'un directeur artistique, ce qui change la façon de poser un écran, un rythme ou un détail. Du premier croquis à la mise en ligne, sans changer de mains.</p></div>
+    <ul class="nums"><li><b>90+</b><span>marques accompagnées</span></li><li><b>10+</b><span>ans entre design et code</span></li><li><b>${PROJECTS.length}</b><span>projets à voir ici</span></li><li><b>${APPS.length}</b><span>apps conçues et codées</span></li></ul>
     <div class="col"><h4>Design</h4><ul><li>Direction artistique</li><li>Identité et campagne</li><li>UI et UX</li></ul></div>
     <div class="col"><h4>Motion</h4><ul><li>Motion design</li><li>Film de marque</li><li>Montage</li></ul></div>
     <div class="col"><h4>Code</h4><ul><li>React, Three.js</li><li>Lovable, Bubble, Webflow</li><li>WordPress</li></ul></div>
     <div class="col"><h4>IA</h4><ul><li>Image générative</li><li>Vidéo générative</li><li>Chaînes de production</li></ul></div>
+    <div class="stack"><p class="mono">La stack</p><dl>
+      <div><dt>Front</dt><dd><span>React</span><span>TypeScript</span><span>Three.js</span><span>WebGL</span><span>Tailwind CSS</span><span>HTML, CSS</span><span>PWA</span></dd></div>
+      <div><dt>Back et données</dt><dd><span>Node.js</span><span>PostgreSQL</span><span>Supabase</span><span>API REST</span><span>WebRTC</span></dd></div>
+      <div><dt>Mobile et mise en ligne</dt><dd><span>Capacitor</span><span>Android</span><span>Google Play</span><span>Docker</span><span>Coolify</span><span>GitHub</span><span>RevenueCat</span></dd></div>
+      <div><dt>IA</dt><dd><span>Claude</span><span>GPT</span><span>MCP</span><span>Midjourney</span><span>Higgsfield</span><span>Veo</span><span>ElevenLabs</span></dd></div>
+      <div><dt>Design et motion</dt><dd><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>After Effects</span></dd></div>
+    </dl></div>
     <div class="how"><p class="mono">Comment je travaille</p><ol><li><b>Comprendre</b><span>Une question bien posée vaut dix maquettes. Je commence par le problème, pas par l'outil.</span></li><li><b>Montrer vite</b><span>Un prototype qui tourne en quelques jours. On juge sur pièce, pas sur une présentation.</span></li><li><b>Finir</b><span>Les détails, les états vides, le mobile, la mise en ligne. Le dernier dixième est celui que l'on voit.</span></li></ol></div>
     <div class="wall"><p class="mono">Ils m'ont fait confiance</p><p class="names">${MARQUES.map(c=>`<span>${esc(c)}</span>`).join(' ')}</p></div>
     <p class="anti"><span class="mono">Ce que je ne fais pas</span> Des logos pour hier. Du lorem ipsum. Des réunions qui auraient pu être un mail. Des carrousels de développement personnel.</p>
@@ -437,8 +445,9 @@ const hrefOf=p=>p.kind==='labo'?'#/':`#/${p.kind==='design'?'projets':'apps'}/${
 const match=p=>mode==='tout'||p.kind===mode||p.kind==='labo';
 /* les grands titres rétrécissent jusqu'à tenir dans leur colonne */
 let RVO=null;function reveal(){if(RM||!('IntersectionObserver' in window))return;if(RVO)RVO.disconnect();RVO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');RVO.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll('.story>div,.facts>div,.media>*,.gal>*,.shots>.phone,.ways>a,.about .bio,.about .nums li,.about .how li,.about .wall,.about .col,.fhead,.fv,.ffoot,.next').forEach((n,i)=>{const r=n.getBoundingClientRect();if(r.top<innerHeight*.9)return;n.classList.add('rv');n.style.setProperty('--d',(Array.prototype.indexOf.call(n.parentElement.children,n)%4)*70+'ms');RVO.observe(n);});}
-function fit(){document.querySelectorAll('.dh h1,.cap h2,.next span:last-child,.hit .big,.hero h1').forEach(h=>{h.style.fontSize='';const w=h.clientWidth||h.parentElement.clientWidth;if(!w)return;let fs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>w+1&&fs>22&&n++<40){fs*=.93;h.style.fontSize=fs+'px';}});}
+ document.querySelectorAll('.stack dl>div,.story>div,.facts>div,.media>*,.gal>*,.shots>.phone,.ways>a,.about .bio,.about .nums li,.about .how li,.about .wall,.about .col,.fhead,.fv,.ffoot,.next').forEach((n,i)=>{const r=n.getBoundingClientRect();if(r.top<innerHeight*.9)return;n.classList.add('rv');n.style.setProperty('--d',(Array.prototype.indexOf.call(n.parentElement.children,n)%4)*70+'ms');RVO.observe(n);});}
+function fit(){const hh=document.querySelector('.hero h1');if(hh){hh.style.fontSize='';const W=hh.parentElement.clientWidth-(parseFloat(getComputedStyle(hh.parentElement).paddingLeft)||0)*2;let fs=parseFloat(getComputedStyle(hh).fontSize),n=0;const wide=()=>Math.max(...[...hh.querySelectorAll('.l>span')].map(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width;}));while(wide()>W&&fs>30&&n++<40){fs*=.94;hh.style.fontSize=fs+'px';}}
+document.querySelectorAll('.dh h1,.cap h2,.next span:last-child,.hit .big').forEach(h=>{h.style.fontSize='';const w=h.clientWidth||h.parentElement.clientWidth;if(!w)return;let fs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>w+1&&fs>22&&n++<40){fs*=.93;h.style.fontSize=fs+'px';}});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fsnd]');if(!b)return;const v=b.parentElement.querySelector('video');if(!v)return;v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});}b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Activer le son':'Couper le son';});
 addEventListener('resize',()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,120);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
 function caption(i){const p=ALL[i];const cap=el('cap');if(!p||!cap)return;cap.classList.add('sw');document.querySelectorAll('#idx a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
@@ -508,7 +517,7 @@ import('./head.js').then(m=>TL.load(m.default.depth,t=>{t.minFilter=THREE.Linear
 size();route();
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{build();});
 requestAnimationFrame(frame);
-{const L=['Directeur artistique qui code.','Développeur qui a du goût.','Motion designer qui range ses calques.','Ça dépend du devis.'];let k=0;if(!RM)setInterval(()=>{const r=el('rot');if(!r)return;r.classList.add('sw');setTimeout(()=>{k=(k+1)%L.length;r.textContent=L[k];r.classList.remove('sw');},380);},3200);}
+{const L=['Entre la direction artistique et le code.','Développeur qui a du goût.','Designer qui lit la console.','Ça dépend du devis.'];let k=0;if(!RM)setInterval(()=>{const r=el('rot');if(!r)return;r.classList.add('sw');setTimeout(()=>{k=(k+1)%L.length;r.textContent=L[k];r.classList.remove('sw');},380);},3200);}
 {const ln=el('ln'),lp=el('lp'),L=el('load'),wall=el('lw');const pool=[...MARQUES].sort(()=>Math.random()-.5);pool.slice(0,36).forEach(n=>{const sp=document.createElement('span');sp.textContent=n;wall.appendChild(sp);wall.append(' ');});const W=[...wall.children];
   const t0=performance.now(),D=RM?0:2600,MAX=9000;let shown=0,last=-1;
   const tick=()=>{const e=performance.now()-t0,needGame=onHome&&!window.__rueReady&&e<MAX;let u=D?Math.min(1,e/D):1;if(needGame)u=Math.min(u,.9+.08*Math.min(1,e/MAX));
