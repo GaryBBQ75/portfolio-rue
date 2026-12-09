@@ -123,6 +123,10 @@ body.playing{overflow:hidden}body.playing .top{display:none}body.playing #grain,
 .about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
 .about .big{grid-column:1/-1;font:700 clamp(28px,4.6vw,72px)/1.02 var(--display);letter-spacing:-.04em;max-width:17em}
 .about .big s{text-decoration-color:var(--accent);text-decoration-thickness:.08em;color:var(--mute)}
+.about .bio{grid-column:1/8;display:grid;gap:16px;margin-top:34px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--chrome)}
+.about .nums{grid-column:9/-1;list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;align-content:start}.about .nums b{display:block;font:800 clamp(38px,4.6vw,72px)/.9 var(--display);letter-spacing:-.05em}.about .nums li:first-child b{color:var(--accent)}.about .nums span{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.about .how{grid-column:1/-1;margin-top:64px}.about .how ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:h}.about .how li{border-top:1px solid var(--line);padding-top:16px;counter-increment:h}.about .how li::before{content:'0' counter(h);font:400 11px var(--mono);color:var(--accent);letter-spacing:.08em}.about .how b{display:block;font:800 clamp(24px,2.6vw,38px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin:8px 0 10px}.about .how span{color:var(--mute);line-height:1.55;font-size:15.5px}
+.about .wall{grid-column:1/-1;margin-top:64px}.about .names{margin-top:14px;font:700 clamp(18px,2.1vw,30px)/1.35 var(--display);letter-spacing:-.02em;color:var(--mute)}.about .names span{white-space:nowrap}.about .names span:not(:last-child)::after{content:' /';color:#3a3b45}.about .names span:nth-child(-n+15){color:var(--ink)}
 .about .col{grid-column:span 3;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
 .about .col h4{margin:0 0 10px;font:800 21px var(--display);letter-spacing:-.02em}
 .about .col ul{list-style:none;margin:0;padding:0;color:var(--mute);line-height:1.75;font-size:15.5px}
@@ -179,7 +183,7 @@ footer .fl a:hover{color:var(--ink)}
 #cur.on{scale:1}
 @media (hover:none){#cur{display:none}}
 @media (max-width:860px){
-  nav a.h{display:none}.cap,.portal{grid-template-columns:1fr}.about .col{grid-column:span 6}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav a.h{display:none}.cap,.portal{grid-template-columns:1fr}.about .col{grid-column:span 6}.about .bio,.about .nums{grid-column:1/-1}.about .how ol{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero h1{font-size:clamp(64px,21vw,160px)}.gal,.shots{grid-template-columns:1fr}.wrap{padding:0 18px}
   .door .glass{transform:none}
 }
@@ -247,6 +251,7 @@ const APPS=[
   feat:[['Jamais aplati','Chaque élément du faire-part reste séparé et modifiable : textes, illustrations, cadres.'],['Une collection, des formats','Un design se décline du faire-part au menu en gardant sa cohérence.'],['Piloté par le chat','Le studio se connecte à un assistant IA : on décrit, il compose, on corrige.']],
   story:[['La vision','Que les mariés créent un jour leur invitation en direct, la valident, puis l\'envoient à l\'impression depuis le studio.'],['Le soin','Des textes qui ne passent jamais sur les éléments importants d\'une image, et une typographie qui joue avec le reste.']]}
 ];
+const MARQUES=['Pernod Ricard','Sephora','Air France','Renault','Nissan','EDF','FDJ','Fnac','Micromania','MACSF','Tessan','Nostrum Care','Lunettes Pour Tous','Grimbergen','Au Bureau','L\'Oréal','Disney','Orange','Carrefour','Accor','Arte','Citroën','Peugeot','Allianz','Axa','Engie','Shiseido','L\'Occitane','Le Monde','Radio France','France Télévisions','Lancôme','Nestlé','Armani','Yahoo','Bosch','Siemens','Galeries Lafayette','La Redoute','Société Générale','Banijay','DPD','Printemps','Auchan','Rock en Seine','Solidays','Speedo'];
 const CLIENTS=['Pernod Ricard','Sephora','Air France','Renault','Nissan','EDF','FDJ','Fnac','Micromania','MACSF','Tessan','Nostrum Care','Lunettes Pour Tous','Grimbergen','Au Bureau'];
 
 
@@ -298,10 +303,14 @@ function home(){const lab=LABS[0];
   <section id="apropos"><div class="wrap about">
     <p class="mono" style="grid-column:1/-1">À propos</p>
     <p class="big">Dix ans de direction artistique. Puis j'ai appris à coder pour ne plus entendre <s>« c'est pas faisable »</s>.</p>
+    <div class="bio"><p>Je suis directeur artistique, à Paris. J'ai passé plus de dix ans en indépendant à concevoir des campagnes, des identités, des films et des interfaces pour des marques, en direct ou avec des agences.</p><p>Aujourd'hui je dessine et je construis. Une idée de jeu concours, un film généré par IA, une app sur le Play Store ou une rue de Paris en 3D : je vais du premier croquis à la mise en ligne, sans changer de mains.</p></div>
+    <ul class="nums"><li><b>90+</b><span>marques accompagnées</span></li><li><b>10+</b><span>ans de direction artistique</span></li><li><b>${PROJECTS.length}</b><span>projets à voir ici</span></li><li><b>${APPS.length}</b><span>apps conçues et codées</span></li></ul>
     <div class="col"><h4>Design</h4><ul><li>Direction artistique</li><li>Identité et campagne</li><li>UI et UX</li></ul></div>
     <div class="col"><h4>Motion</h4><ul><li>Motion design</li><li>Film de marque</li><li>Montage</li></ul></div>
     <div class="col"><h4>Code</h4><ul><li>React, Three.js</li><li>Lovable, Bubble, Webflow</li><li>WordPress</li></ul></div>
     <div class="col"><h4>IA</h4><ul><li>Image générative</li><li>Vidéo générative</li><li>Chaînes de production</li></ul></div>
+    <div class="how"><p class="mono">Comment je travaille</p><ol><li><b>Comprendre</b><span>Une question bien posée vaut dix maquettes. Je commence par le problème, pas par l'outil.</span></li><li><b>Montrer vite</b><span>Un prototype qui tourne en quelques jours. On juge sur pièce, pas sur une présentation.</span></li><li><b>Finir</b><span>Les détails, les états vides, le mobile, la mise en ligne. Le dernier dixième est celui que l'on voit.</span></li></ol></div>
+    <div class="wall"><p class="mono">Ils m'ont fait confiance</p><p class="names">${MARQUES.map(c=>`<span>${esc(c)}</span>`).join(' ')}</p></div>
     <p class="anti"><span class="mono">Ce que je ne fais pas</span> Des logos pour hier. Du lorem ipsum. Des réunions qui auraient pu être un mail. Des carrousels de développement personnel.</p>
   </div></section>`;
 }
