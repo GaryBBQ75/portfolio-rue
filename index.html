@@ -129,7 +129,7 @@ section{padding:clamp(70px,10vw,150px) 0}
 
 .play{padding:0 0 clamp(40px,6vw,90px)}
 .film{padding:clamp(60px,9vw,130px) 0 clamp(30px,5vw,70px)}.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}.fhead h2{font:800 clamp(34px,6.4vw,104px)/.86 var(--display);letter-spacing:-.055em;text-transform:uppercase;min-width:0;overflow-wrap:break-word}
-.fv{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:1040px;margin:0 auto;box-shadow:0 40px 120px -40px rgba(184,116,42,.45)}.fv video{width:100%;height:100%;object-fit:cover;display:block}.fsnd{position:absolute;right:16px;bottom:16px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(10,10,14,.6);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(8px)}.fsnd:hover,.fsnd[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.fv{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:608/1080;height:min(82svh,760px);max-width:100%;margin:0 auto;box-shadow:0 40px 120px -40px rgba(184,116,42,.45)}.fgrid{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(28px,5vw,90px);align-items:end}.fgrid .fv{grid-row:1/3;margin:0}.fgrid .fhead{display:block;margin:0;align-self:end}.fgrid .fhead h2{margin-top:14px;font-size:clamp(34px,5.6vw,96px)}.fgrid .ffoot{align-self:start;margin-top:22px}@media (max-width:760px){.fgrid{grid-template-columns:1fr;grid-template-rows:auto}.fgrid .fhead{order:-1;margin-bottom:20px}.fgrid .fv{grid-row:auto;height:auto;width:min(100%,340px)}}.fv video{width:100%;height:100%;object-fit:cover;display:block}.fsnd{position:absolute;right:16px;bottom:16px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(10,10,14,.6);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(8px)}.fsnd:hover,.fsnd[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
 .ffoot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-top:20px}.ffoot p{max-width:38em;color:var(--chrome);line-height:1.55;font-size:clamp(15px,1.3vw,19px)}.flink{font:800 clamp(18px,1.9vw,28px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:6px;white-space:nowrap}.flink:hover{color:var(--accent)}
 .slot{position:relative;aspect-ratio:16/8.2}
 .labo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:28px 44px;margin-top:30px;align-items:start}.labo h2{font:800 clamp(26px,3.2vw,48px)/1 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:10px 0 14px}.labo p{color:var(--chrome);line-height:1.55;font-size:clamp(15px,1.25vw,18px);max-width:34em}
@@ -304,9 +304,10 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- médias chargés à part ---------- */
 const A={},vurl={};
 const get=k=>k.split('.').reduce((o,p)=>o==null?o:o[p],A);
+const FILES={'martell.video':'martell-film.mp4'};
 function hydrate(){
   document.querySelectorAll('img[data-a]').forEach(im=>{const v=get(im.dataset.a);if(v&&im.src!==v)im.src=v;});
-  document.querySelectorAll('video[data-a]').forEach(v=>{const k=v.dataset.a,b=get(k);if(!b||v.src)return;
+  document.querySelectorAll('video[data-a]').forEach(v=>{const k=v.dataset.a;if(FILES[k]){if(!v.getAttribute('src'))v.src=FILES[k];return;}const b=get(k);if(!b||v.src)return;
     if(!vurl[k]){const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);vurl[k]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}v.src=vurl[k];});
 }
 const loads=['martell','tessan','lpt','gary','works'].map(n=>import(MEDIA+n+'.js').then(m=>{A[n]=m.default;hydrate();onAsset(n);}).catch(()=>{}));
@@ -331,9 +332,9 @@ function home(){const lab=LABS[0];
       <button type="button" id="quit" aria-label="Quitter le jeu">Quitter ✕</button>
     </div></div>
   </div></section>
-  <section class="film"><div class="wrap">
-    <div class="fhead"><p class="mono">À la une · film de marque · sans tournage</p><h2>Martell VS, le film.</h2></div>
+  <section class="film"><div class="wrap fgrid">
     <div class="fv"><video data-a="martell.video" autoplay muted loop playsinline preload="auto" aria-label="Film Martell VS, généré par IA"></video><button type="button" class="fsnd" data-fsnd aria-pressed="false">Activer le son</button></div>
+    <div class="fhead"><p class="mono">À la une · film de marque · sans tournage</p><h2>Martell VS, le film.</h2></div>
     <div class="ffoot"><p>Parti des seuls packshots de la bouteille : chaque plan est généré, choisi, retouché, puis monté et étalonné comme un vrai film.</p><a class="flink" href="#/projets/martell">Voir le projet <span aria-hidden="true">→</span></a></div>
   </div></section>
   <div class="plane" id="plan"><div class="stage" id="stage"><div class="wrap" style="width:100%"><div class="head"><p class="mono" id="kind">Le plan · bouge la souris, défile, clique</p><ol class="idx" id="idx">${ALL.map((p,i)=>`<li><a href="${p.kind==='labo'?'#/':'#/'+(p.kind==='design'?'projets':'apps')+'/'+p.slug}" data-i="${i}" ${p.kind==='labo'?'data-play':''}><span>${String(i).padStart(2,'0')}</span>${esc(p.title)}<em>//${p.kind==='labo'?'Labo':p.kind==='design'?'Design':'Code'}</em></a></li>`).join('')}</ol></div></div>
@@ -467,7 +468,7 @@ function frame(now){requestAnimationFrame(frame);const t=now/1000;headU.time.val
     const sr=st.getBoundingClientRect(),vis=sr.top<VH*.75&&sr.bottom>VH*.2;stageA+=((vis?1:0)-stageA)*.08;
     const cy=-((sr.top+sr.height*.5)/VH-.5)*WH;panX+=(-(mx-.5)*GX*(narrow?.25:.7)-panX)*.05;tiltY+=((mx-.5)*-.16-tiltY)*.05;
     strip.position.set(narrow?0:-WW*.05,cy-WH*.06,0);strip.rotation.y=tiltY;strip.rotation.z=tiltY*.25;
-    inner.position.set(panX,pS*((ROWS-1)*GY+GY*.42)+GY*.1,0);if(grid)grid.material.opacity=.5*stageA;
+    inner.position.set(panX,pS*((ROWS-1)*GY-GY*.3)+GY*.1,0);if(grid)grid.material.opacity=.5*stageA;
     /* carte au centre, ou carte survolée */
     ray.setFromCamera(ndc,cam);const hit=stageA>.5?ray.intersectObjects(cards.map(c=>c.m))[0]:null;over=hit&&match(hit.object.userData.c.p)?hit.object.userData.c:null;
     let best=-1,bd=1e9;cards.forEach(c=>{c.m.getWorldPosition(V3);c.wz=V3.z;V3.project(cam);c.sx=V3.x;c.syy=V3.y;const d=Math.abs(V3.x)*.6+Math.abs(V3.y+.05);if(match(c.p)&&d<bd){bd=d;best=c.i;}});
