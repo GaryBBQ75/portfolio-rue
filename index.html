@@ -175,9 +175,10 @@ footer .fl a:hover{color:var(--ink)}
 .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dot,var(--mute))}
 .pill.on{--dot:#1fbf75}.pill.test{--dot:#f0a020}.pill.pre{--dot:#8a8d94}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-radius:18px;background:var(--c0);padding:36px 36px 0;overflow:hidden}
-.phone{width:100%;aspect-ratio:9/15;border-radius:22px 22px 0 0;background:#0b0b0e;padding:8px 8px 0}
+.phone{width:100%;aspect-ratio:9/12.5;border-radius:22px 22px 0 0;background:#0b0b0e;padding:8px 8px 0}
 .phone .scr{height:100%;border-radius:15px 15px 0 0;background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 55%,#0b0b0e),#0b0b0e 75%);padding:18px 12px;display:flex;flex-direction:column;gap:9px}
 .phone .scr b{font:800 17px/1 var(--display)}.phone .scr i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.16)}.phone .scr i.t{height:46px;border-radius:10px;background:color-mix(in srgb,var(--c1) 70%,transparent)}
+.phone .scr.ft{position:relative;overflow:hidden}.phone .scr.ft::before{content:attr(data-n);position:absolute;right:-.06em;top:-.16em;font:800 clamp(150px,19vw,300px)/1 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c1) 70%,transparent);opacity:.95;pointer-events:none}.phone .scr.ft>*{position:relative}
 .phone .scr.ft{justify-content:flex-start;gap:14px;padding:22px 18px}.phone .scr.ft small{margin:0;padding:0;color:var(--c1)}.phone .scr.ft b{font:800 clamp(22px,2.6vw,36px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin-top:auto}.phone .scr.ft p{font-size:clamp(13px,1.15vw,16px);line-height:1.45;color:rgba(255,255,255,.82)}.phone .scr.ft em{display:block;height:5px;width:34%;border-radius:3px;background:rgba(255,255,255,.35);margin:8px auto 10px}
 .phone .scr small{margin-top:auto;padding-bottom:10px;font:400 9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .next{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:70px;padding:30px 0;border-top:1px solid var(--line);font:800 clamp(30px,6vw,96px)/1 var(--display);letter-spacing:-.05em;text-transform:uppercase}
@@ -343,7 +344,7 @@ function project(p){const media=[],vids=[];
     <div class="dh"><p class="mono">${esc(p.brand)} · ${p.year} · ${esc(p.tags)}</p><h1>${esc(p.title)}</h1><p class="lede">${esc(p.line)}</p></div>${facts(p)}<div class="media">${media.join('')}</div>${p.story?`<div class="story">${p.story.map(([h,t],i)=>`<div><span class="mono">${String(i+1).padStart(2,'0')}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`:''}${nextOf(PROJECTS,p,'projets')}</div></div>`;}
 function app(a){return `<div class="detail"><div class="wrap" ${pal(a)}><a class="back" href="#/" data-go="plan">← Toutes les apps</a>
     <div class="dh"><p class="mono">${esc(a.brand)} · ${esc(a.url)}</p><h1>${esc(a.title)}</h1><p class="lede">${esc(a.line)}</p><p style="margin-top:18px"><span class="pill ${a.status[0]}">${a.status[1]}</span></p></div>${facts(a)}
-    <div class="shots">${a.feat.map(([h,t],i)=>`<div class="phone"><div class="scr ft"><small>${String(i+1).padStart(2,'0')} / ${String(a.feat.length).padStart(2,'0')}</small><b>${esc(h)}</b><p>${esc(t)}</p><em></em></div></div>`).join('')}</div>${a.story?`<div class="story">${a.story.map(([h,t],i)=>`<div><span class="mono">${String(i+1).padStart(2,'0')}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`:''}${nextOf(APPS,a,'apps')}</div></div>`;}
+    <div class="shots">${a.feat.map(([h,t],i)=>`<div class="phone"><div class="scr ft" data-n="${i+1}"><small>${String(i+1).padStart(2,'0')} / ${String(a.feat.length).padStart(2,'0')}</small><b>${esc(h)}</b><p>${esc(t)}</p><em></em></div></div>`).join('')}</div>${a.story?`<div class="story">${a.story.map(([h,t],i)=>`<div><span class="mono">${String(i+1).padStart(2,'0')}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`:''}${nextOf(APPS,a,'apps')}</div></div>`;}
 
 /* ---------- scène WebGL ---------- */
 const cv=document.getElementById('gl');
