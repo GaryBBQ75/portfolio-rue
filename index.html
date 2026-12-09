@@ -246,6 +246,17 @@ footer .fl a:hover{color:var(--ink)}
 .dock.foot .icons{display:inline-flex;max-width:100%}
 @media (max-width:760px){.dock .icons{padding:12px 12px 10px;border-radius:24px;gap:4px 0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.app{width:76px;flex:0 0 auto;scroll-snap-align:start}.app .ic,.app.soon .ic{width:62px;height:62px}.tip{display:none}.dock.foot .icons{flex-wrap:nowrap;display:flex}}
 @media (prefers-reduced-motion:reduce){.app .ic{animation:none}.app{transition:none}}
+
+/* hero : dock calé sur la largeur du cadre du jeu, sans fond */
+.hrow{width:min(1264px,100%);margin:30px auto 0;justify-content:flex-end}
+.hrow .dock{max-width:100%;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hrow .dock>p{padding-bottom:30px}
+.dock .icons{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0;gap:6px 10px}
+.hrow .dock .icons{margin-right:-7px}
+.dock.foot .icons{margin-left:-7px}
+@media (max-width:760px){.hrow{margin-top:22px}.hrow .dock{display:grid;justify-content:stretch;gap:12px}.hrow .dock>p{padding:0}.dock .icons{padding:6px 0 4px}.hrow .dock .icons{margin:0}}
+.tip em{display:block;width:fit-content}
+@media (max-width:760px){.hrow .dock{grid-template-columns:minmax(0,1fr);justify-items:start;margin:0 -18px;padding:0 18px;width:calc(100% + 36px);max-width:none;flex:0 0 auto;box-sizing:border-box}.hrow .dock .icons{width:100%}}
 </style>
 </head>
 <body class="loading">
@@ -344,7 +355,7 @@ function home(){const lab=LABS[0];
   return `<div class="wrap hero">
     <h1 aria-label="Design et Code"><span class="l"><span>Design</span></span><span class="l"><span><i>&amp;</i> <em>Code</em></span></span></h1>
     <div class="hrow">
-      <p class="lede">Gary Le Grill. <span class="rot" id="rot">Entre la direction artistique et le code.</span><small>Interfaces, apps, films et mondes en 3D, à Paris.</small></p>
+      
       ${dock(null,'Mes apps',1)}
     </div>
   </div>
@@ -470,7 +481,7 @@ function layout(){const narrow=VW<760;COLS=narrow?2:3;ROWS=Math.ceil(ALL.length/
   strip.rotation.x=narrow?-.5:-.66;
   if(grid){inner.remove(grid);grid.geometry.dispose();}const pts=[],x0=-(COLS/2+1.5)*GX,x1=-x0,y0=GY*1.5,y1=-(ROWS+1.5)*GY;
   for(let x=x0;x<=x1+.01;x+=GX/2){pts.push(x,y0,-.02,x,y1,-.02);}for(let y=y0;y>=y1-.01;y-=GY/2){pts.push(x0,y,-.02,x1,y,-.02);}
-  const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));grid=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x2a2c3a,transparent:true,opacity:.55}));inner.add(grid);
+  const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));grid=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x2a2c3a,transparent:true,opacity:.55,depthTest:false,depthWrite:false}));grid.renderOrder=-10;grid.position.z=-.3;inner.add(grid);
   const hs=narrow?WH*.5:WH*.74;head.scale.set(hs,hs,hs);}
 /* ---------- boucle ---------- */
 let mx=.5,my=.5,hov=0,hovT=0,onHome=true,headA=0,panX=0,tiltY=0,idxHover=-1,stageA=0;const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(-9,-9);let over=null;
