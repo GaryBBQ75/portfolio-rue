@@ -372,7 +372,12 @@ function edfPlus(g,s){const OR='#ff7a1a',dk=std('#0c1424',.35,{metalness:.5});
  /* le totem de prix */
  {const T2=new THREE.Group();const b=box(1.05,2.5,.22,dk);b.position.y=1.25;T2.add(b);const m=lite(anim(300,700,(q,t)=>{q.fillStyle='#0a1630';q.fillRect(0,0,300,700);q.fillStyle=OR;q.fillRect(0,0,300,110);q.fillStyle='#fff';q.font='900 78px Arial';q.textAlign='center';q.fillText('EDF',150,84);const R=[['kWh','0,19'],['kWh pressé','0,89'],['Café','2,00'],['Recharge âme','gratuit'],['Facture','surprise']];R.forEach(([l,p],i)=>{const y=180+i*104;q.fillStyle='#9fb4d8';q.font='700 26px Arial';q.textAlign='left';q.fillText(l,20,y);q.fillStyle=i>2?'#35ff9b':'#ffd400';q.font='900 54px "VT323",monospace';q.textAlign='right';const fl=i===4&&Math.sin(t*5)>0;q.fillText(fl?'??,??':p,284,y+52);q.fillStyle='#1b2a4a';q.fillRect(16,y+66,268,3);});},.2),1.25);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.93,2.17),m);sc.position.set(0,1.32,.115);T2.add(sc);T2.position.set(2.75,.16,-2.2);T2.rotation.y=-.1;g.add(T2);}
  plaque(g,'On vous doit plus que la lumière. Surtout une facture.','italic 600 46px Georgia,serif','#ffffff',null,3.9,.26,-.9,2.95,-6.3,1.3);
- const il=new THREE.PointLight('#ffb070',22,8,1.4);il.position.set(-.9,2.7,-4.2);g.add(il);ticks.push(t=>{il.intensity=26*(s.dark?.03:1);});}
+ const il=new THREE.PointLight('#ffc890',22,9,1.2);il.position.set(-.9,2.6,-3.6);g.add(il);
+ /* des tubes au fond et un bandeau au sol, pour qu'on voie enfin l'intérieur */
+ const TB=[-2.7,-1.5,-.3,.9].map((x,i)=>{const m=new THREE.MeshBasicMaterial({color:new THREE.Color(2.2,1.2,.45)});m.toneMapped=false;const t2=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.1,8),m);t2.position.set(x,1.55,-6.25);g.add(t2);return m;});
+ const fm=new THREE.MeshBasicMaterial({color:new THREE.Color(1.8,.9,.3)});fm.toneMapped=false;const fs=box(4.3,.04,.06,fm);fs.position.set(-.9,.2,-2.95);g.add(fs);
+ const cm=new THREE.MeshBasicMaterial({color:new THREE.Color(1.5,1.3,1.0)});cm.toneMapped=false;[-2.2,-.9,.4].forEach(x=>{const c=box(.9,.05,2.2,cm);c.position.set(x,3.02,-4.5);g.add(c);});
+ ticks.push(t=>{const k=s.dark?.03:1;il.intensity=38*k;TB.forEach((m,i)=>m.color.setRGB(2.2*k*(i===3&&Math.sin(t*23)>.6?.3:1),1.2*k,.45*k));fm.color.setRGB(1.8*k,.9*k,.3*k);cm.color.setRGB(1.5*k,1.3*k,1.0*k);});}
 
 /* EDF : station de recharge pour robots */
 function edfShop(g,s,c,nm){s.grp=g;const col=c.col,wall=std(c.wall,.35,{metalness:.3});[[0,3.17,7.1,.86],[-3.3,1.36,.5,2.76],[2.4,1.36,2.3,2.76]].forEach(([x,y,w,h])=>{const b=box(w,h,.25,wall);b.position.set(x,y,-2.9);g.add(b);});
