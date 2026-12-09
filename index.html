@@ -132,6 +132,7 @@ section{padding:clamp(70px,10vw,150px) 0}
 body.playing{overflow:hidden}body.playing .top{display:none}body.playing #grain,body.playing #cur{display:none}
 @media (max-width:860px){.slot{aspect-ratio:4/5}}
 /* à propos */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 38px}.ways a{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:end;padding:20px 22px;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;transition:background .25s,border-color .25s,transform .25s}.ways a .mono{grid-column:1/-1;color:var(--mute)}.ways a b{font:800 clamp(20px,2.1vw,30px)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase}.ways a i{font-style:normal;font-size:24px;transition:transform .25s}.ways a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-3px)}.ways a:hover .mono{color:#fff}.ways a:hover i{transform:translateX(6px)}@media (max-width:860px){.ways{grid-template-columns:1fr}}
 .about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
 .about .big{grid-column:1/-1;font:700 clamp(28px,4.6vw,72px)/1.02 var(--display);letter-spacing:-.04em;max-width:17em}
 .about .big s{text-decoration-color:var(--accent);text-decoration-thickness:.08em;color:var(--mute)}
@@ -216,6 +217,7 @@ footer .fl a:hover{color:var(--ink)}
 <footer id="contact"><div class="wrap">
   <p class="mono">Contact · réponse garantie par un humain</p>
   <h2>On en parle ?<a href="tel:+33764161664">07 64 16 16 64</a></h2>
+  <div class="ways"><a href="tel:+33764161664"><span class="mono">Le plus rapide</span><b>M'appeler</b><i aria-hidden="true">→</i></a><a href="https://calendly.com/gary-legrill/30min" target="_blank" rel="noopener"><span class="mono">Le plus simple</span><b>Réserver 30 minutes</b><i aria-hidden="true">→</i></a><a href="https://dribbble.com/GaryLeGrill" target="_blank" rel="noopener"><span class="mono">Pour en voir plus</span><b>Mon Dribbble</b><i aria-hidden="true">→</i></a></div>
   <div class="fl"><span>Gary Le Grill · Design et Code · Paris</span><span><a href="https://calendly.com/gary-legrill/30min">Réserver 30 minutes</a> · <a href="https://dribbble.com/GaryLeGrill">Dribbble</a></span><span>Fait main, avec un clavier</span></div>
 </div></footer>
 
