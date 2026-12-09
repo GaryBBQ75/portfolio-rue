@@ -489,7 +489,7 @@ size();route();
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{build();});
 requestAnimationFrame(frame);
 {const L=['Directeur artistique qui code.','Développeur qui a du goût.','Motion designer qui range ses calques.','Ça dépend du devis.'];let k=0;if(!RM)setInterval(()=>{const r=el('rot');if(!r)return;r.classList.add('sw');setTimeout(()=>{k=(k+1)%L.length;r.textContent=L[k];r.classList.remove('sw');},380);},3200);}
-{const ln=el('ln'),lp=el('lp'),L=el('load'),wall=el('lw');const pool=[...MARQUES].sort(()=>Math.random()-.5);pool.slice(0,36).forEach(n=>{const sp=document.createElement('span');sp.textContent=n;wall.appendChild(sp);});const W=[...wall.children];
+{const ln=el('ln'),lp=el('lp'),L=el('load'),wall=el('lw');const pool=[...MARQUES].sort(()=>Math.random()-.5);pool.slice(0,36).forEach(n=>{const sp=document.createElement('span');sp.textContent=n;wall.appendChild(sp);wall.append(' ');});const W=[...wall.children];
   const t0=performance.now(),D=RM?0:2600,MAX=9000;let shown=0,last=-1;
   const tick=()=>{const e=performance.now()-t0,needGame=onHome&&!window.__rueReady&&e<MAX;let u=D?Math.min(1,e/D):1;if(needGame)u=Math.min(u,.9+.08*Math.min(1,e/MAX));
    shown+=(u*100-shown)*.2;const pc=u>=1?100:Math.min(99,Math.round(shown));lp.textContent=String(pc).padStart(3,'0');
