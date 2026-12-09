@@ -382,7 +382,7 @@ function frame(now){requestAnimationFrame(frame);const t=now/1000;headU.time.val
   const st=el('stage'),pl=el('plan');const sy=scrollY;
   headA+=((onHome&&headU.t.value&&headU.dp.value?1:0)-headA)*.06;headU.a.value=headA*Math.max(0,1-sy/(VH*.9));hov+=(hovT-hov)*.08;headU.h.value=hov;
   const narrow=VW<760;head.position.set(narrow?0:WW*.2,(narrow?WH*.14:.05)+sy/VH*WH*.7,0);head.rotation.y=(mx-.5)*.75;head.rotation.x=(my-.5)*.4;headU.rot.value.set((mx-.5)*1.1,-(my-.5)*.8);head.visible=headU.a.value>.01;
-  if(onHome&&st&&pl){const r=pl.getBoundingClientRect(),tot=r.height-VH;pT=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;pS+=(pT-pS)*(RM?1:.07);const v=THREE.MathUtils.clamp((pT-pS)*10,-1,1);
+  if(onHome&&st&&pl){const r=pl.getBoundingClientRect(),tot=r.height-VH;pT=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;pS+=(pT-pS)*(RM?1:.2);const v=THREE.MathUtils.clamp((pT-pS)*22,-1,1);
     const sr=st.getBoundingClientRect(),vis=sr.top<VH*.75&&sr.bottom>VH*.2;stageA+=((vis?1:0)-stageA)*.08;
     const cy=-((sr.top+sr.height*.5)/VH-.5)*WH;panX+=(-(mx-.5)*GX*(narrow?.25:.7)-panX)*.05;tiltY+=((mx-.5)*-.16-tiltY)*.05;
     strip.position.set(narrow?0:-WW*.05,cy-WH*.06,0);strip.rotation.y=tiltY;strip.rotation.z=tiltY*.25;
@@ -391,8 +391,8 @@ function frame(now){requestAnimationFrame(frame);const t=now/1000;headU.time.val
     ray.setFromCamera(ndc,cam);const hit=stageA>.5?ray.intersectObjects(cards.map(c=>c.m))[0]:null;over=hit&&match(hit.object.userData.c.p)?hit.object.userData.c:null;
     let best=-1,bd=1e9;cards.forEach(c=>{c.m.getWorldPosition(V3);c.wz=V3.z;V3.project(cam);c.sx=V3.x;c.syy=V3.y;const d=Math.abs(V3.x)*.6+Math.abs(V3.y+.05);if(match(c.p)&&d<bd){bd=d;best=c.i;}});
     const f=idxHover>=0?idxHover:over?over.i:best;if(f!==active&&f>=0){active=f;caption(f);}
-    cards.forEach(c=>{const u=c.m.material.uniforms;const a=c.i===active?1:0;u.act.value+=(a-u.act.value)*.09;
-      if(vis&&c.syy<.78+c.col*.06)c.seen=1;c.rv+=((c.seen?1:0)-c.rv)*(RM?1:.035);u.rv.value=c.rv*c.rv*(3.-2.*c.rv);
+    cards.forEach(c=>{const u=c.m.material.uniforms;const a=c.i===active?1:0;u.act.value+=(a-u.act.value)*.16;
+      if(vis&&c.syy<.78+c.col*.06)c.seen=1;c.rv+=((c.seen?1:0)-c.rv)*(RM?1:.075);u.rv.value=c.rv*c.rv*(3.-2.*c.rv);
       u.dim.value+=((match(c.p)?1:0)-u.dim.value)*.08;u.fog.value=stageA*THREE.MathUtils.clamp(1.25+c.wz*.16,.25,1);u.v.value=v;
       c.m.position.z=u.act.value*.32;c.m.rotation.x=u.act.value*.5*-strip.rotation.x;});
     strip.visible=stageA>.01;const b=el('bar');if(b)b.style.transform=`scaleX(${pS})`;
@@ -428,7 +428,7 @@ function paint(){const [,a,b]=location.hash.replace(/^#/,'').split('/');let html
   const p=a==='projets'&&PROJECTS.find(x=>x.slug===b),ap=a==='apps'&&APPS.find(x=>x.slug===b);
   if(p){html=project(p);title=p.title+' · Gary Le Grill';}else if(ap){html=app(ap);title=ap.title+' · Gary Le Grill';}else html=home();
   onHome=!p&&!ap;main.innerHTML=html;document.title=title;hydrate();
-  if(onHome){const pl=el('plan');pl.style.height=(Math.ceil(ALL.length/(innerWidth<760?2:3))*78+110)+'svh';cards.forEach(c=>{c.seen=0;c.rv=0;});document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));active=-1;pS=pT=0;mountGame();}
+  if(onHome){const pl=el('plan');pl.style.height=(Math.ceil(ALL.length/(innerWidth<760?2:3))*46+100)+'svh';cards.forEach(c=>{c.seen=0;c.rv=0;});document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));active=-1;pS=pT=0;mountGame();}
   if(pending){const t=el(pending);pending=null;if(t){t.scrollIntoView();return;}}scrollTo(0,0);return title;}
 function route(){if(first||RM){first=false;paint();return;}const v=el('veil');const [,a,b]=location.hash.replace(/^#/,'').split('/');const it=[...PROJECTS,...APPS].find(x=>x.slug===b);
   v.textContent=it?it.title:'Gary Le Grill';v.className='in';setTimeout(()=>{paint();v.className='out';setTimeout(()=>v.className='',650);},560);}
