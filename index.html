@@ -8,7 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gary Le Grill, Design et Code">
 <meta property="og:description" content="Entre la direction artistique et le code. Interfaces, apps, films et une rue de Paris en 3D à parcourir.">
-<meta property="og:image" content="rue.jpg">
+<meta property="og:image" content="https://garylegrill.com/rue.jpg">
+<meta property="og:url" content="https://garylegrill.com/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07070a">
@@ -385,7 +386,7 @@ function home(){const lab=LABS[0];
   </div></section>
   <section class="film"><div class="wrap fgrid">
     <div class="fv"><video data-a="martell.video" autoplay muted loop playsinline preload="auto" aria-label="Film Martell VS, généré par IA"></video><button type="button" class="fsnd" data-fsnd aria-pressed="false">Activer le son</button></div>
-    <div class="fhead"><p class="mono">À la une · film de marque · sans tournage</p><h2>Martell VS, le film.</h2></div>
+    <div class="fhead"><p class="mono">À la une · étude perso · film sans tournage</p><h2>Martell VS, le film.</h2></div>
     <div class="ffoot"><p>Parti des seuls packshots de la bouteille : chaque plan est généré, choisi, retouché, puis monté et étalonné comme un vrai film.</p><a class="flink" href="#/projets/martell">Voir le projet <span aria-hidden="true">→</span></a></div>
   </div></section>
   <div class="plane" id="plan"><div class="stage" id="stage"><div class="wrap" style="width:100%"><div class="head"><p class="mono" id="kind">Le plan · bouge la souris, défile, clique</p><ol class="idx" id="idx">${ALL.map((p,i)=>`<li><a href="${p.kind==='labo'?'#/':'#/'+(p.kind==='design'?'projets':'apps')+'/'+p.slug}" data-i="${i}" ${p.kind==='labo'?'data-play':''}><span>${String(i).padStart(2,'0')}</span>${esc(p.title)}<em>//${p.kind==='labo'?'Labo':p.kind==='design'?'Design':'Code'}</em></a></li>`).join('')}</ol></div></div>
