@@ -558,7 +558,7 @@ document.querySelectorAll('.dh h1,.cap h2,.next span:last-child,.hit .big').forE
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fsnd]');if(!b)return;const v=b.parentElement.querySelector('video');if(!v)return;v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});}b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Activer le son':'Couper le son';});
 addEventListener('resize',()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,120);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit());
 function caption(i){const p=ALL[i];const cap=el('cap');if(!p||!cap)return;cap.classList.add('sw');document.querySelectorAll('#idx a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
-  setTimeout(()=>{el('ct').textContent=p.title;el('cm').textContent=p.kind==='design'?`${p.brand} · ${p.year} · ${p.tags}`:`${p.brand} · ${p.tags}`;el('cl').textContent=p.line;
+  setTimeout(()=>{if(!el('ct'))return;el('ct').textContent=p.title;el('cm').textContent=p.kind==='design'?`${p.brand} · ${p.year} · ${p.tags}`:`${p.brand} · ${p.tags}`;el('cl').textContent=p.line;
     const go=el('cgo');go.href=hrefOf(p);if(p.kind==='labo')go.setAttribute('data-play','');else go.removeAttribute('data-play');go.firstChild.textContent=p.kind==='labo'?'Entrer dans la rue ':p.kind==='design'?'Voir le projet ':'Voir l\'app ';cap.classList.remove('sw');fit();},RM?0:170);}
 function frame(now){requestAnimationFrame(frame);const t=now/1000;headU.time.value=t;
   const st=el('stage'),pl=el('plan');const sy=scrollY;
@@ -613,7 +613,7 @@ function paint(){const [,a,b]=location.hash.replace(/^#/,'').split('/');let html
   onHome=!p&&!ap&&!html.startsWith('<div class="detail lost');main.innerHTML=html;document.title=title;hydrate();fit();reveal();
   if(onHome){const pl=el('plan');pl.style.height=(Math.ceil(ALL.length/(innerWidth<760?2:3))*46+100)+'svh';cards.forEach(c=>{c.seen=0;c.rv=0;});document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));active=-1;pS=pT=0;mountGame();}
   if(pending){const t=el(pending);pending=null;if(t){t.scrollIntoView();return;}}scrollTo(0,0);if(!onHome&&!first0){main.focus({preventScroll:true});}first0=false;return title;}
-function route(){if(first||RM){first=false;paint();return;}const v=el('veil');const [,a,b]=location.hash.replace(/^#/,'').split('/');const it=[...PROJECTS,...APPS].find(x=>x.slug===b);
+function route(){if(first||RM){first=false;paint();return;}const v=el('veil');if(!v){paint();return;}const [,a,b]=location.hash.replace(/^#/,'').split('/');const it=[...PROJECTS,...APPS].find(x=>x.slug===b);
   v.textContent=it?it.title:'Gary Le Grill';v.className='in';setTimeout(()=>{paint();v.className='out';setTimeout(()=>v.className='',650);},560);}
 document.addEventListener('click',e=>{const sw=e.target.closest('button[data-mode]');if(sw){if(sw.dataset.mode!==mode){mode=sw.dataset.mode;document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));document.querySelectorAll('#idx a').forEach(a=>a.classList.toggle('off',!match(ALL[+a.dataset.i])));active=-1;}
     el('plan').scrollIntoView({behavior:RM?'auto':'smooth'});return;}
